@@ -1,0 +1,52 @@
+@model GymMembership.Models.Member
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+  <label asp-for="MemberCode" class="form-label"></label>
+  <input asp-for="MemberCode" class="form-control" />
+  <span asp-validation-for="MemberCode" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="FullName" class="form-label"></label>
+  <input asp-for="FullName" class="form-control" />
+  <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="Gender" class="form-label"></label>
+  <select asp-for="Gender" class="form-select"><option>Male</option><option>Female</option></select>
+  <span asp-validation-for="Gender" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="Phone" class="form-label"></label>
+  <input asp-for="Phone" class="form-control" />
+  <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="Email" class="form-label"></label>
+  <input asp-for="Email" type="email" class="form-control" />
+  <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="JoinDate" class="form-label"></label>
+  <input asp-for="JoinDate" type="date" class="form-control" />
+  <span asp-validation-for="JoinDate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="PlanId" class="form-label"></label>
+  <select asp-for="PlanId" class="form-select" asp-items="(SelectList)ViewBag.Plans"><option value="">-- Select --</option></select>
+  <span asp-validation-for="PlanId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="TrainerId" class="form-label"></label>
+  <select asp-for="TrainerId" class="form-select" asp-items="(SelectList)ViewBag.Trainers"><option value="">-- Select --</option></select>
+  <span asp-validation-for="TrainerId" class="text-danger"></span>
+</div>
+@if (Model.Id != 0)
+{
+<div class="mb-3">
+  <label asp-for="ExpiryDate" class="form-label"></label>
+  <input asp-for="ExpiryDate" type="date" class="form-control" />
+  <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+</div>
+}

@@ -1,0 +1,109 @@
+@model GymMembership.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var pct = Model.TotalMembers > 0 ? (int)Math.Round(Model.ActiveMembers * 100.0 / Model.TotalMembers) : 0;
+}
+
+<h2>Today on the floor</h2>
+<p class="page-date">@DateTime.Today.ToString("dddd, dd MMMM yyyy")</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div><div class="stat-num">@Model.TotalMembers</div><div class="stat-label">Total members</div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon ok"><i class="bi bi-check2-circle"></i></div>
+            <div><div class="stat-num">@Model.ActiveMembers</div><div class="stat-label">Active memberships</div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon warn"><i class="bi bi-hourglass-split"></i></div>
+            <div><div class="stat-num">@Model.ExpiredMembers</div><div class="stat-label">Expired memberships</div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+            <div><div class="stat-num">Rp @Model.RevenueThisMonth.ToString("N0")</div><div class="stat-label">Revenue this month</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-4">
+        <div class="panel">
+            <h5>Membership health</h5>
+            <div class="health">
+                <div class="donut" style="--pct:@pct"><div><span><b>@pct%</b><small>active</small></span></div></div>
+                <div class="legend">
+                    <p><span class="dot" style="background:var(--accent)"></span> @Model.ActiveMembers active</p>
+                    <p><span class="dot" style="background:#dfe5f1"></span> @Model.ExpiredMembers expired</p>
+                    <p class="text-muted"><i class="bi bi-person-badge"></i> @Model.TrainerCount trainers</p>
+                    <p class="text-muted"><i class="bi bi-card-checklist"></i> @Model.PlanCount plans</p>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a asp-controller="Members" asp-action="Create" class="btn btn-primary btn-sm">Register a member</a>
+                <a asp-controller="Payments" asp-action="Create" class="btn btn-outline-primary btn-sm">Record a payment</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="panel">
+            <h5>Expiring in the next 7 days</h5>
+            @if (Model.ExpiringSoon.Any())
+            {
+                <table class="mini-table">
+                    <thead><tr><th>Member</th><th>Plan</th><th class="text-end">Left</th></tr></thead>
+                    <tbody>
+                        @foreach (var m in Model.ExpiringSoon)
+                        {
+                            var left = (m.ExpiryDate.Date - DateTime.Today).Days;
+                            <tr>
+                                <td>@m.FullName</td>
+                                <td>@m.Plan?.Name</td>
+                                <td class="text-end"><span class="badge text-bg-warning">@(left == 0 ? "today" : left + " d")</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted mb-0">No memberships expire this week.</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="panel">
+            <h5>Recent payments</h5>
+            @if (Model.RecentPayments.Any())
+            {
+                <table class="mini-table">
+                    <thead><tr><th>Date</th><th>Member</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        @foreach (var p in Model.RecentPayments)
+                        {
+                            <tr>
+                                <td>@p.PaymentDate.ToString("dd MMM")</td>
+                                <td>@p.Member?.FullName</td>
+                                <td class="text-end">Rp @p.Amount.ToString("N0")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted mb-0">No payments recorded yet.</p>
+            }
+        </div>
+    </div>
+</div>

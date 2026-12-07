@@ -1,0 +1,14 @@
+@model GymMembership.Models.Payment
+@{ ViewData["Title"] = "Delete Payment"; }
+<h2>Delete Payment</h2>
+<p class="text-danger">This cannot be undone. Delete this payment?</p>
+<dl class="row">
+  <dt class="col-sm-3">Date</dt><dd class="col-sm-9">@Model.PaymentDate.ToString("dd MMM yyyy")</dd>
+  <dt class="col-sm-3">Member</dt><dd class="col-sm-9">@Model.Member?.FullName</dd>
+  <dt class="col-sm-3">Plan</dt><dd class="col-sm-9">@Model.Plan?.Name</dd>
+  <dt class="col-sm-3">Amount</dt><dd class="col-sm-9">Rp @Model.Amount.ToString("N0")</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button type="submit" class="btn btn-danger">Delete Payment</button>
+  <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

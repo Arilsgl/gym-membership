@@ -1,0 +1,13 @@
+@model GymMembership.Models.MembershipPlan
+@{ ViewData["Title"] = "Delete Plan"; }
+<h2>Delete Plan</h2>
+<p class="text-danger">This cannot be undone. Delete this plan?</p>
+<dl class="row">
+  <dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Name</dd>
+  <dt class="col-sm-3">Duration</dt><dd class="col-sm-9">@Model.DurationMonths month(s)</dd>
+  <dt class="col-sm-3">Price</dt><dd class="col-sm-9">Rp @Model.Price.ToString("N0")</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button type="submit" class="btn btn-danger">Delete Plan</button>
+  <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

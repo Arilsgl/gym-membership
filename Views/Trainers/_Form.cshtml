@@ -1,0 +1,23 @@
+@model GymMembership.Models.Trainer
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+  <label asp-for="Name" class="form-label"></label>
+  <input asp-for="Name" class="form-control" />
+  <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="Specialization" class="form-label"></label>
+  <input asp-for="Specialization" class="form-control" />
+  <span asp-validation-for="Specialization" class="text-danger"></span>
+</div>
+<div class="mb-3">
+  <label asp-for="Phone" class="form-label"></label>
+  <input asp-for="Phone" class="form-control" />
+  <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+  <input asp-for="IsActive" class="form-check-input" />
+  <label asp-for="IsActive" class="form-check-label"></label>
+</div>

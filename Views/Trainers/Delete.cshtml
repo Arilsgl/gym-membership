@@ -1,0 +1,13 @@
+@model GymMembership.Models.Trainer
+@{ ViewData["Title"] = "Delete Trainer"; }
+<h2>Delete Trainer</h2>
+<p class="text-danger">This cannot be undone. Delete this trainer?</p>
+<dl class="row">
+  <dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Name</dd>
+  <dt class="col-sm-3">Specialization</dt><dd class="col-sm-9">@Model.Specialization</dd>
+  <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.Phone</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button type="submit" class="btn btn-danger">Delete Trainer</button>
+  <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
